@@ -1,0 +1,24 @@
+1. Customer record exists (TC_REG_01, and evidence for BID_02)
+
+SELECT id, first_name, last_name, email FROM customers WHERE email = 'reg.user01@example.com';
+
+2. Stock before and after an order (TC_CHK_11)
+
+SELECT qty FROM product_inventories WHERE product_id = 129;
+3. Latest orders (confirm an order was saved)
+
+SELECT id, increment_id, status, created_at FROM orders ORDER BY id DESC LIMIT 3;
+ 
+4. What the orders contain
+
+SELECT order_id, sku, qty_ordered FROM order_items WHERE order_id = 5;
+
+5. Reserved stock table (the BID_01 resolution)
+
+SELECT * FROM product_ordered_inventories WHERE product_id = 129;
+
+6. Reserved quantity matches the orders
+
+SELECT oi.order_id, o.status, oi.qty_ordered
+FROM order_items oi JOIN orders o ON o.id = oi.order_id
+WHERE oi.product_id = 129;
